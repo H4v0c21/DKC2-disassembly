@@ -205,19 +205,19 @@ player_interaction_24:
 	LDA #!kong_state_5D			;$B8816A   |
 	STA sprite.state,x			;$B8816D   |
 	LDA #$0020				;$B8816F   |
-	STA $42,x				;$B88172   |
+	STA sprite.general_purpose_42,x		;$B88172   |
 	LDY #$0000				;$B88174   |
-	LDA $0E,x				;$B88177   |
+	LDA sprite.ground_distance,x		;$B88177   |
 	AND #$7FFF				;$B88179   |
 	CMP #$0010				;$B8817C   |
 	BMI CODE_B88184				;$B8817F   |
 	LDY #$0500				;$B88181   |
 CODE_B88184:					;	   |
 	TYA					;$B88184   |
-	STA $44,x				;$B88185   |
-	STZ $24,x				;$B88187   |
-	STZ $20,x				;$B88189   |
-	STZ $26,x				;$B8818B   |
+	STA sprite.general_purpose_44,x		;$B88185   |
+	STZ sprite.y_speed,x			;$B88187   |
+	STZ sprite.x_speed,x			;$B88189   |
+	STZ sprite.max_x_speed,x		;$B8818B   |
 	LDA #$00A0				;$B8818D   |
 	JSL set_anim_handle_dixie		;$B88190   |
 	LDA interaction_RAM_0A86		;$B88194   |
@@ -270,7 +270,7 @@ player_interaction_15:
 	JSL set_anim_handle_dixie		;$B881FE   |
 	LDX current_sprite			;$B88202   |
 	LDA interaction_RAM_0A86		;$B88204   |
-	STA $42,x				;$B88207   |
+	STA sprite.general_purpose_42,x		;$B88207   |
 	CPX active_kong_sprite			;$B88209   |
 	BEQ CODE_B88222				;$B8820C   |
 	LDY sprite.state,x			;$B8820E   |
@@ -329,11 +329,11 @@ endif						;	   |
 	BEQ CODE_B882D6				;$B8827C   |
 	JSR work_on_active_kong			;$B8827E   |
 	LDA interaction_RAM_0A86		;$B88281   |
-	EOR $12,x				;$B88284   |
+	EOR sprite.oam_property,x		;$B88284   |
 	AND #$4000				;$B88286   |
-	EOR $12,x				;$B88289   |
-	STA $12,x				;$B8828B   |
-	LDA $1E,x				;$B8828D   |
+	EOR sprite.oam_property,x		;$B88289   |
+	STA sprite.oam_property,x		;$B8828B   |
+	LDA sprite.terrain_interaction,x	;$B8828D   |
 	AND #$0001				;$B8828F   |
 	BNE CODE_B882D2				;$B88292   |
 	LDA animal_type				;$B88294   |
@@ -353,7 +353,7 @@ endif						;	   |
 	LDX current_sprite			;$B882B9   |
 	LDA #!kong_state_64			;$B882BB   |
 	STA sprite.state,x			;$B882BE   |
-	STZ $26,x				;$B882C0   |
+	STZ sprite.max_x_speed,x		;$B882C0   |
 	RTS					;$B882C2  /
 
 CODE_B882C3:
@@ -376,7 +376,7 @@ CODE_B882D6:
 	LDA #!kong_state_7B			;$B882E2   |
 	STA sprite.state,x			;$B882E5   |
 	LDA #$001E				;$B882E7   |
-	STA $30,x				;$B882EA   |
+	STA sprite.interaction_flags,x		;$B882EA   |
 	LDA game_state_flags			;$B882EC   |
 	AND #$4000				;$B882EF   |
 	BEQ .return				;$B882F2   |
@@ -425,8 +425,8 @@ else						;	   |
 	LDX active_kong_sprite			;$B88340   |
 	LDY inactive_kong_sprite		;$B88343   |
 	LDA #$0000				;$B88346   |
-	STA $1C,x				;$B88349   |
-	STA $001C,y				;$B8834B   |
+	STA sprite.display_mode,x		;$B88349   |
+	STA.w sprite.display_mode,y		;$B8834B   |
 	JSR work_on_active_kong			;$B8834E   |
 	LDA #$00F4				;$B88351   |
 	STA sprite.render_order,x		;$B88354   |
@@ -461,26 +461,26 @@ CODE_B8838D:					;	   |
 	JSL spawn_special_sprite_index		;$B88397   |
 	LDY alternate_sprite			;$B8839B   |
 	LDA #$02C0				;$B8839D   |
-	STA $000A,y				;$B883A0   |
+	STA.w sprite.y_position,y		;$B883A0   |
 	%lda_sound(7, splash_1_copy)		;$B883A3   |
 	JSL queue_sound_effect			;$B883A6   |
 CODE_B883AA:					;	   |
 	LDA current_player_mount		;$B883AA   |
 	BEQ CODE_B883B8				;$B883AC   |
 	LDX current_player_mount		;$B883AE   |
-	STZ $1A,x				;$B883B0   |
-	STZ $16,x				;$B883B2   |
+	STZ sprite.current_graphic,x		;$B883B0   |
+	STZ sprite.last_rendered_graphic,x	;$B883B2   |
 	STZ current_player_mount		;$B883B4   |
 	STZ animal_type				;$B883B6   |
 CODE_B883B8:					;	   |
 	LDX current_sprite			;$B883B8   |
-	STZ $1A,x				;$B883BA   |
-	STZ $16,x				;$B883BC   |
+	STZ sprite.current_graphic,x		;$B883BA   |
+	STZ sprite.last_rendered_graphic,x	;$B883BC   |
 	LDA #!kong_state_3B			;$B883BE   |
 	STA sprite.state,x			;$B883C1   |
 	LDA #$00A0				;$B883C3   |
-	STA $42,x				;$B883C6   |
-	STZ $30,x				;$B883C8   |
+	STA sprite.general_purpose_42,x		;$B883C6   |
+	STZ sprite.interaction_flags,x		;$B883C8   |
 	LDA #$0003				;$B883CA   |
 	STA time_stop_flags			;$B883CD   |
 	JSL CODE_B883D5				;$B883D0   |
@@ -533,9 +533,9 @@ player_interaction_2C:
 player_interaction_04:
 	JSR check_if_player_has_both_kongs	;$B8842B  \
 	BCS .return				;$B8842E   |
-	LDX #$0540				;$B88430   |
-	LDY #$0540				;$B88433   |
-	JSR play_kong_dependant_sound		;$B88436   |
+	%ldx_sound(5,team_up_mount_animal)	;$B88430   |
+	%ldy_sound(5,team_up_mount_animal)	;$B88433   |
+	JSR queue_kong_dependant_sound		;$B88436   |
 	LDA inactive_kong_sprite		;$B88439   |
 	STA current_held_sprite			;$B8843C   |
 	STZ held_sprite_x_offset		;$B8843F   |
@@ -628,9 +628,9 @@ endif						;	   |
 	STA sprite.state,x			;$B8850A   |
 	LDA #$0040				;$B8850C   |
 	JSL set_anim_handle_dixie		;$B8850F   |
-	STZ $20,x				;$B88513   |
+	STZ sprite.x_speed,x			;$B88513   |
 	LDA #$FA00				;$B88515   |
-	STA $24,x				;$B88518   |
+	STA sprite.y_speed,x			;$B88518   |
 .return:					;	   |
 	RTS					;$B8851A  /
 
@@ -678,9 +678,9 @@ endif						;	   |
 	JSR work_on_inactive_kong		;$B88567   |
 	LDA #!kong_state_18			;$B8856A   |
 	STA sprite.state,x			;$B8856D   |
-	LDA $30,x				;$B8856F   |
+	LDA sprite.interaction_flags,x		;$B8856F   |
 	AND #$FFF7				;$B88571   |
-	STA $30,x				;$B88574   |
+	STA sprite.interaction_flags,x		;$B88574   |
 	LDA #$0020				;$B88576   |
 	JSL set_anim_handle_dixie		;$B88579   |
 .return:					;	   |
@@ -705,7 +705,7 @@ player_interaction_1C:
 	STA.w kong_control.roll_speed,y		;$B885A3   |
 	LDY #$0032				;$B885A6   |
 	LDA [current_sprite_constants],y	;$B885A9   |
-	STA $24,x				;$B885AB   |
+	STA sprite.y_speed,x			;$B885AB   |
 	JSR apply_roll_animation		;$B885AD   |
 	LDX current_sprite			;$B885B0   |
 	LDA #!kong_state_19			;$B885B2   |
@@ -719,10 +719,10 @@ player_interaction_08:
 	LDX current_sprite			;$B885BE   |
 	LDA #!kong_state_41			;$B885C0   |
 	STA sprite.state,x			;$B885C3   |
-	STZ $0E,x				;$B885C5   |
-	STZ $26,x				;$B885C7   |
-	STZ $20,x				;$B885C9   |
-	STZ $24,x				;$B885CB   |
+	STZ sprite.ground_distance,x		;$B885C5   |
+	STZ sprite.max_x_speed,x		;$B885C7   |
+	STZ sprite.x_speed,x			;$B885C9   |
+	STZ sprite.y_speed,x			;$B885CB   |
 	LDA #$002B				;$B885CD   |
 	JSL set_anim_handle_dixie		;$B885D0   |
 	RTS					;$B885D4  /
@@ -731,13 +731,13 @@ player_interaction_1F:
 	JSR work_on_active_kong			;$B885D5  \
 	LDA #!kong_state_5A			;$B885D8   |
 	STA sprite.state,x			;$B885DB   |
-	STZ $20,x				;$B885DD   |
-	STZ $26,x				;$B885DF   |
+	STZ sprite.x_speed,x			;$B885DD   |
+	STZ sprite.max_x_speed,x		;$B885DF   |
 	LDA interaction_RAM_0A86		;$B885E1   |
-	EOR $12,x				;$B885E4   |
+	EOR sprite.oam_property,x		;$B885E4   |
 	AND #$4000				;$B885E6   |
-	EOR $12,x				;$B885E9   |
-	STA $12,x				;$B885EB   |
+	EOR sprite.oam_property,x		;$B885E9   |
+	STA sprite.oam_property,x		;$B885EB   |
 	LDA #$009F				;$B885ED   |
 	JSL set_anim_handle_dixie		;$B885F0   |
 	RTS					;$B885F4  /
@@ -749,14 +749,14 @@ player_interaction_25:
 	LDA #!kong_state_5A			;$B885FE   |
 	STA sprite.state,x			;$B88601   |
 	LDA interaction_RAM_0A86		;$B88603   |
-	EOR $12,x				;$B88606   |
+	EOR sprite.oam_property,x		;$B88606   |
 	AND #$4000				;$B88608   |
-	EOR $12,x				;$B8860B   |
-	STA $12,x				;$B8860D   |
+	EOR sprite.oam_property,x		;$B8860B   |
+	STA sprite.oam_property,x		;$B8860D   |
 	LDA #$FC00				;$B8860F   |
-	STA $24,x				;$B88612   |
-	STZ $20,x				;$B88614   |
-	STZ $26,x				;$B88616   |
+	STA sprite.y_speed,x			;$B88612   |
+	STZ sprite.x_speed,x			;$B88614   |
+	STZ sprite.max_x_speed,x		;$B88616   |
 	LDA #$0048				;$B88618   |
 	JSL set_anim_handle_dixie		;$B8861B   |
 	JSR drop_follower_kong_if_teamed_up	;$B8861F   |
@@ -771,9 +771,9 @@ player_interaction_07:
 	LDA #!kong_state_7A			;$B88630   |
 .not_holding_sprite:				;	   |
 	STA sprite.state,x			;$B88633   |
-	STZ $26,x				;$B88635   |
-	STZ $20,x				;$B88637   |
-	STZ $24,x				;$B88639   |
+	STZ sprite.max_x_speed,x		;$B88635   |
+	STZ sprite.x_speed,x			;$B88637   |
+	STZ sprite.y_speed,x			;$B88639   |
 	JSR set_stuck_on_honey_floor_animation	;$B8863B   |
 	%lda_sound(6, stick_honey)		;$B8863E   |
 	JSL queue_sound_effect			;$B88641   |
@@ -813,13 +813,13 @@ player_interaction_0A:
 	LDX current_sprite			;$B8867F   |
 	LDA #!kong_state_45			;$B88681   |
 	STA sprite.state,x			;$B88684   |
-	STZ $26,x				;$B88686   |
-	STZ $20,x				;$B88688   |
-	STZ $24,x				;$B8868A   |
-	STZ $2A,x				;$B8868C   |
+	STZ sprite.max_x_speed,x		;$B88686   |
+	STZ sprite.x_speed,x			;$B88688   |
+	STZ sprite.y_speed,x			;$B8868A   |
+	STZ sprite.max_y_speed,x		;$B8868C   |
 	LDY held_rope_sprite			;$B8868E   |
-	LDA $0006,y				;$B88691   |
-	STA $06,x				;$B88694   |
+	LDA.w sprite.x_position,y		;$B88691   |
+	STA sprite.x_position,x			;$B88694   |
 	LDA #$002F				;$B88696   |
 	JSL set_anim_handle_dixie		;$B88699   |
 	RTS					;$B8869D  /
@@ -834,15 +834,15 @@ player_interaction_12:
 	STA sprite.state,x			;$B886AC   |
 	LDA interaction_RAM_0A86		;$B886AE   |
 	BEQ .CODE_B886B5			;$B886B1   |
-	STA $0A,x				;$B886B3   |
+	STA sprite.y_position,x			;$B886B3   |
 .CODE_B886B5:					;	   |
 	JSR CODE_B886CD				;$B886B5   |
-	LDA $06,x				;$B886B8   |
+	LDA sprite.x_position,x			;$B886B8   |
 	AND #$FFF0				;$B886BA   |
 	ORA $32					;$B886BD   |
-	STA $06,x				;$B886BF   |
-	STZ $24,x				;$B886C1   |
-	STZ $2A,x				;$B886C3   |
+	STA sprite.x_position,x			;$B886BF   |
+	STZ sprite.y_speed,x			;$B886C1   |
+	STZ sprite.max_y_speed,x		;$B886C3   |
 	LDA #$002F				;$B886C5   |
 	JSL set_anim_handle_dixie		;$B886C8   |
 .return:					;	   |
@@ -879,9 +879,9 @@ player_interaction_11:
 	LDA interaction_RAM_0A86		;$B88700   |
 	CLC					;$B88703   |
 	ADC #$0028				;$B88704   |
-	STA $0A,x				;$B88707   |
-	STZ $24,x				;$B88709   |
-	STZ $2A,x				;$B8870B   |
+	STA sprite.y_position,x			;$B88707   |
+	STZ sprite.y_speed,x			;$B88709   |
+	STZ sprite.max_y_speed,x		;$B8870B   |
 	LDA #$0039				;$B8870D   |
 	JSL set_anim_handle_dixie		;$B88710   |
 	STZ camera_0AEE				;$B88714   |
@@ -930,31 +930,31 @@ player_interaction_0E:
 	LDA interaction_RAM_0A86		;$B8875D   |
 	BNE CODE_B88787				;$B88760   |
 	LDY interaction_RAM_0A88		;$B88762   |
-	LDA $0048,y				;$B88765   |
-	BIT $12,x				;$B88768   |
+	LDA.w sprite.general_purpose_48,y	;$B88765   |
+	BIT sprite.oam_property,x		;$B88768   |
 	BVC CODE_B88770				;$B8876A   |
 	EOR #$FFFF				;$B8876C   |
 	INC A					;$B8876F   |
 CODE_B88770:					;	   |
-	STA $20,x				;$B88770   |
-	LDA $004A,y				;$B88772   |
-	STA $24,x				;$B88775   |
+	STA sprite.x_speed,x			;$B88770   |
+	LDA.w sprite.general_purpose_4A,y	;$B88772   |
+	STA sprite.y_speed,x			;$B88775   |
 	LDX current_kong_control_variables	;$B88777   |
-	LDA $004C,y				;$B88779   |
+	LDA.w sprite.general_purpose_4C,y	;$B88779   |
 	STA kong_control.gravity_force,x	;$B8877C   |
-	LDA $004E,y				;$B8877E   |
+	LDA.w sprite.general_purpose_4E,y	;$B8877E   |
 	STA kong_control.max_fall_speed,x	;$B88781   |
 	LDX current_sprite			;$B88783   |
 	BRA CODE_B88796				;$B88785  /
 
 CODE_B88787:
-	STA $24,x				;$B88787  \
+	STA sprite.y_speed,x			;$B88787  \
 	LDA interaction_RAM_0A88		;$B88789   |
-	STA $20,x				;$B8878C   |
+	STA sprite.x_speed,x			;$B8878C   |
 	JSL set_player_max_fall_speed_global	;$B8878E   |
 	JSL set_player_normal_gravity_global	;$B88792   |
 CODE_B88796:					;	   |
-	STZ $1E,x				;$B88796   |
+	STZ sprite.terrain_interaction,x	;$B88796   |
 	LDA current_held_sprite			;$B88798   |
 	CMP inactive_kong_sprite		;$B8879B   |
 	BEQ CODE_B887BC				;$B8879E   |
@@ -974,7 +974,7 @@ CODE_B887BC:					;	   |
 	LDX current_sprite			;$B887BC   |
 	LDY #$0008				;$B887BE   |
 	LDA [current_sprite_constants],y	;$B887C1   |
-	STA $24,x				;$B887C3   |
+	STA sprite.y_speed,x			;$B887C3   |
 	LDA #!kong_state_1C			;$B887C5   |
 	STA sprite.state,x			;$B887C8   |
 	LDA #$0025				;$B887CA   |
@@ -1079,8 +1079,8 @@ CODE_B8889A:					;	   |
 	STA camera_0AB8				;$B888AF   |
 	JSR work_on_active_kong			;$B888B2   |
 	LDA #$009E				;$B888B5   |
-	ORA $30,x				;$B888B8   |
-	STA $30,x				;$B888BA   |
+	ORA sprite.interaction_flags,x		;$B888B8   |
+	STA sprite.interaction_flags,x		;$B888BA   |
 	LDA.w kong_control.fast_flag,y		;$B888BC   |
 	AND #$FFFB				;$B888BF   |
 	STA.w kong_control.fast_flag,y		;$B888C2   |
@@ -1088,19 +1088,19 @@ CODE_B8889A:					;	   |
 	JSR set_player_max_fall_speed		;$B888C8   |
 	LDX current_sprite			;$B888CB   |
 	LDA interaction_RAM_0A86		;$B888CD   |
-	STA $42,x				;$B888D0   |
+	STA sprite.general_purpose_42,x		;$B888D0   |
 	LDA interaction_RAM_0A88		;$B888D2   |
-	STA $44,x				;$B888D5   |
-	LDA $12,x				;$B888D7   |
+	STA sprite.general_purpose_44,x		;$B888D5   |
+	LDA sprite.oam_property,x		;$B888D7   |
 	AND #$BFFF				;$B888D9   |
-	STA $12,x				;$B888DC   |
+	STA sprite.oam_property,x		;$B888DC   |
 	LDA #!kong_state_46			;$B888DE   |
 	STA sprite.state,x			;$B888E1   |
 	LDA #$FA00				;$B888E3   |
-	STA $24,x				;$B888E6   |
-	LDA $42,x				;$B888E8   |
+	STA sprite.y_speed,x			;$B888E6   |
+	LDA sprite.general_purpose_42,x		;$B888E8   |
 	SEC					;$B888EA   |
-	SBC $06,x				;$B888EB   |
+	SBC sprite.x_position,x			;$B888EB   |
 	STA $34					;$B888ED   |
 	STZ $32					;$B888EF   |
 	LSR $34					;$B888F1   |
@@ -1114,7 +1114,7 @@ CODE_B8889A:					;	   |
 	LSR $34					;$B88901   |
 	ROR $32					;$B88903   |
 	LDA $33					;$B88905   |
-	STA $20,x				;$B88907   |
+	STA sprite.x_speed,x			;$B88907   |
 	LDA #$0006				;$B88909   |
 	JSL set_anim_handle_dixie		;$B8890C   |
 	RTS					;$B88910  /
@@ -1157,10 +1157,10 @@ CODE_B88936:					;	   |
 CODE_B88956:
 	LDA #$F900				;$B88956  \
 CODE_B88959:					;	   |
-	STA $24,x				;$B88959   |
+	STA sprite.y_speed,x			;$B88959   |
 	LDA interaction_RAM_0A86		;$B8895B   |
-	STA $20,x				;$B8895E   |
-	STZ $26,x				;$B88960   |
+	STA sprite.x_speed,x			;$B8895E   |
+	STZ sprite.max_x_speed,x		;$B88960   |
 	LDA #$0080				;$B88962   |
 	LDY #$0002				;$B88965   |
 	JSR enable_bullet_time			;$B88968   |
@@ -1195,26 +1195,26 @@ player_interaction_26:
 	TRB krool_gas_effects_1			;$B889A4   |
 	JSR work_on_active_kong			;$B889A7   |
 	LDA #$0080				;$B889AA   |
-	STA $30,x				;$B889AD   |
+	STA sprite.interaction_flags,x		;$B889AD   |
 	LDA #!kong_state_59			;$B889AF   |
 	STA sprite.state,x			;$B889B2   |
 	LDA #$00A0				;$B889B4   |
 	JSL set_anim_handle_dixie		;$B889B7   |
 	LDA interaction_RAM_0A86		;$B889BB   |
-	STA $20,x				;$B889BE   |
-	STA $26,x				;$B889C0   |
+	STA sprite.x_speed,x			;$B889BE   |
+	STA sprite.max_x_speed,x		;$B889C0   |
 	LSR A					;$B889C2   |
-	EOR $12,x				;$B889C3   |
+	EOR sprite.oam_property,x		;$B889C3   |
 	EOR #$FFFF				;$B889C5   |
 	AND #$4000				;$B889C8   |
-	EOR $12,x				;$B889CB   |
-	STA $12,x				;$B889CD   |
+	EOR sprite.oam_property,x		;$B889CB   |
+	STA sprite.oam_property,x		;$B889CD   |
 	LDA interaction_RAM_0A88		;$B889CF   |
-	STA $24,x				;$B889D2   |
+	STA sprite.y_speed,x			;$B889D2   |
 	JSR set_death_bounce_gravity_and_speed	;$B889D4   |
-	LDA $06,x				;$B889D7   |
+	LDA sprite.x_position,x			;$B889D7   |
 	STA kong_swap_position_temp_1		;$B889D9   |
-	LDA $0A,x				;$B889DC   |
+	LDA sprite.y_position,x			;$B889DC   |
 	STA kong_swap_position_temp_3		;$B889DE   |
 	LDA game_state_flags			;$B889E1   |
 	AND #$4000				;$B889E4   |
@@ -1225,8 +1225,8 @@ CODE_B889EA:
 	JSR work_on_inactive_kong		;$B889EA  \
 	LDA #!kong_state_26			;$B889ED   |
 	STA sprite.state,x			;$B889F0   |
-	STZ $42,x				;$B889F2   |
-	STZ $30,x				;$B889F4   |
+	STZ sprite.general_purpose_42,x		;$B889F2   |
+	STZ sprite.interaction_flags,x		;$B889F4   |
 	LDA #$0007				;$B889F6   |
 if !version == 0				;	   |
 	LDY #$0280				;$B889F9   |
@@ -1255,14 +1255,14 @@ CODE_B88A00:
 
 set_hurt_by_klubba_state:
 	STX current_sprite			;$B88A27  \
-	STA $24,x				;$B88A29   |
+	STA sprite.y_speed,x			;$B88A29   |
 	TYA					;$B88A2B   |
-	STA $20,x				;$B88A2C   |
+	STA sprite.x_speed,x			;$B88A2C   |
 	CMP #$8000				;$B88A2E   |
 	ROR A					;$B88A31   |
 	CMP #$8000				;$B88A32   |
 	ROR A					;$B88A35   |
-	STA $26,x				;$B88A36   |
+	STA sprite.max_x_speed,x		;$B88A36   |
 	LDA #!kong_state_72			;$B88A38   |
 	STA sprite.state,x			;$B88A3B   |
 	LDY #!special_sprite_spawn_id_0036	;$B88A3D   |
@@ -1285,19 +1285,19 @@ player_interaction_20:
 	STA game_state_flags			;$B88A64   |
 	LDA #!kong_state_24			;$B88A67   |
 	STA sprite.state,x			;$B88A6A   |
-	STZ $20,x				;$B88A6C   |
-	STZ $26,x				;$B88A6E   |
-	STZ $30,x				;$B88A70   |
-	STZ $42,x				;$B88A72   |
+	STZ sprite.x_speed,x			;$B88A6C   |
+	STZ sprite.max_x_speed,x		;$B88A6E   |
+	STZ sprite.interaction_flags,x		;$B88A70   |
+	STZ sprite.general_purpose_42,x		;$B88A72   |
 	JSR set_player_normal_gravity		;$B88A74   |
 	JSR set_player_max_fall_speed		;$B88A77   |
 	LDY #$002A				;$B88A7A   |
 	LDA [current_sprite_constants],y	;$B88A7D   |
-	STA $24,x				;$B88A7F   |
-	LDA $12,x				;$B88A81   |
+	STA sprite.y_speed,x			;$B88A7F   |
+	LDA sprite.oam_property,x		;$B88A81   |
 	AND #$BFFF				;$B88A83   |
-	STA $12,x				;$B88A86   |
-	STZ $30,x				;$B88A88   |
+	STA sprite.oam_property,x		;$B88A86   |
+	STZ sprite.interaction_flags,x		;$B88A88   |
 	LDA #$0029				;$B88A8A   |
 	JSL set_anim_handle_dixie		;$B88A8D   |
 	RTS					;$B88A91  /
@@ -1305,7 +1305,7 @@ player_interaction_20:
 player_interaction_21:
 	JSR work_on_active_kong			;$B88A92  \
 	LDA #$0080				;$B88A95   |
-	STA $30,x				;$B88A98   |
+	STA sprite.interaction_flags,x		;$B88A98   |
 	LDA #$001B				;$B88A9A   |
 	JSL set_anim_handle_dixie		;$B88A9D   |
 	LDA #$4000				;$B88AA1   |
@@ -1317,9 +1317,9 @@ player_interaction_21:
 if !version == 0				;	   |
 	LDA #$0040				;$B88AB0   |
 endif						;	   |
-	STZ $20,x				;$B88AB0   |
+	STZ sprite.x_speed,x			;$B88AB0   |
 	LDA #$FB00				;$B88AB2   |
-	STA $24,x				;$B88AB5   |
+	STA sprite.y_speed,x			;$B88AB5   |
 	RTS					;$B88AB7  /
 
 CODE_B88AB8:
@@ -1365,9 +1365,9 @@ CODE_B88B02:					;	   |
 if !version == 0				;	   |
 	LDA #$0040				;$B88B0D   |
 endif						;	   |
-	STZ $20,x				;$B88B0D   |
+	STZ sprite.x_speed,x			;$B88B0D   |
 	LDA #$FB00				;$B88B0F   |
-	STA $24,x				;$B88B12   |
+	STA sprite.y_speed,x			;$B88B12   |
 	RTS					;$B88B14  /
 
 player_interaction_19:
@@ -1481,12 +1481,12 @@ CODE_B88BD9:
 	JSL spawn_special_sprite_address	;$B88BFC   |
 	LDX alternate_sprite			;$B88C00   |
 	LDA interaction_RAM_0A86		;$B88C02   |
-	STA $42,x				;$B88C05   |
+	STA sprite.general_purpose_42,x		;$B88C05   |
 	LDY active_kong_sprite			;$B88C07   |
 	LDA interaction_RAM_0A88		;$B88C0A   |
 	CMP #$8000				;$B88C0D   |
 	AND #$7FFF				;$B88C10   |
-	STA $4E,x				;$B88C13   |
+	STA sprite.general_purpose_4E,x		;$B88C13   |
 	BCC CODE_B88C1C				;$B88C15   |
 	LDA #$FC80				;$B88C17   |
 	BRA CODE_B88C1F				;$B88C1A  /
@@ -1494,8 +1494,8 @@ CODE_B88BD9:
 CODE_B88C1C:
 	LDA #$0380				;$B88C1C  \
 CODE_B88C1F:					;	   |
-	STA $20,x				;$B88C1F   |
-	STA $26,x				;$B88C21   |
+	STA sprite.x_speed,x			;$B88C1F   |
+	STA sprite.max_x_speed,x		;$B88C21   |
 CODE_B88C23:					;	   |
 	LDY #!special_sprite_spawn_id_0124	;$B88C23   |
 	JSL spawn_special_sprite_index		;$B88C26   |
@@ -1586,14 +1586,14 @@ if !version == 1				;	   |
 CODE_B88CB6:					;	   |
 	LDX active_kong_sprite			;$B88CB6   |
 endif						;	   |
-	LDA $10,x				;$B88CB9   |
+	LDA sprite.terrain_attributes,x		;$B88CB9   |
 	AND #$0100				;$B88CBB   |
 	BEQ CODE_B88CCB				;$B88CBE   |
 	LDA crush_floor_y_position		;$B88CC0   |
 	BMI CODE_B88CCB				;$B88CC3   |
 	CLC					;$B88CC5   |
 	ADC #$00C0				;$B88CC6   |
-	STA $0A,x				;$B88CC9   |
+	STA sprite.y_position,x			;$B88CC9   |
 CODE_B88CCB:					;	   |
 	LDA level[0].type			;$B88CCB   |
 	CMP #!bonus_level_type			;$B88CCE   |
@@ -1610,8 +1610,8 @@ CODE_B88CCB:					;	   |
 	STA kong_palette_effects		;$B88CED   |
 	JSL CODE_BB8C19				;$B88CF0   |
 CODE_B88CF4:					;	   |
-	STZ $1C,x				;$B88CF4   |
-	STZ $50,x				;$B88CF6   |
+	STZ sprite.display_mode,x		;$B88CF4   |
+	STZ sprite.general_purpose_50,x		;$B88CF6   |
 	JSL CODE_B5E43E				;$B88CF8   |
 	JSR CODE_B88F39				;$B88CFC   |
 	BCC CODE_B88D02				;$B88CFF   |
@@ -1634,12 +1634,12 @@ CODE_B88D1E:					;	   |
 	STZ hook_sprite				;$B88D1E   |
 	JSR drop_sprite_if_holding		;$B88D21   |
 	LDX current_sprite			;$B88D24   |
-	LDA $34,x				;$B88D26   |
+	LDA sprite.unknown_34,x			;$B88D26   |
 	EOR #$FFFF				;$B88D28   |
-	EOR $12,x				;$B88D2B   |
+	EOR sprite.oam_property,x		;$B88D2B   |
 	AND #$4000				;$B88D2D   |
-	EOR $12,x				;$B88D30   |
-	STA $12,x				;$B88D32   |
+	EOR sprite.oam_property,x		;$B88D30   |
+	STA sprite.oam_property,x		;$B88D32   |
 	LDA level[0].type			;$B88D34   |
 	CMP #!bonus_level_type			;$B88D37   |
 	LDA game_state_flags			;$B88D3A   |
@@ -1648,41 +1648,41 @@ CODE_B88D1E:					;	   |
 	BRL CODE_B88DCA				;$B88D42  /
 
 CODE_B88D45:
-	LDA $10,x				;$B88D45  \
+	LDA sprite.terrain_attributes,x		;$B88D45  \
 	AND #$0100				;$B88D47   |
 	BEQ CODE_B88D52				;$B88D4A   |
 	LDA #$0001				;$B88D4C   |
 	TSB crush_floor_stop_reverse_flags	;$B88D4F   |
 CODE_B88D52:					;	   |
-	LDA $20,x				;$B88D52   |
+	LDA sprite.x_speed,x			;$B88D52   |
 	STA kong_swap_underwater_x_speed	;$B88D54   |
-	LDA $24,x				;$B88D57   |
+	LDA sprite.y_speed,x			;$B88D57   |
 	STA kong_swap_underwater_y_speed	;$B88D59   |
 	LDA sprite.state,x			;$B88D5C   |
 	STA kong_swap_underwater_timer		;$B88D5E   |
-	LDA $04,x				;$B88D61   |
+	LDA sprite.x_sub_position,x		;$B88D61   |
 	STA kong_swap_position_temp_1		;$B88D63   |
-	LDA $06,x				;$B88D66   |
+	LDA sprite.x_position,x			;$B88D66   |
 	STA kong_swap_position_temp_2		;$B88D68   |
-	LDA $08,x				;$B88D6B   |
+	LDA sprite.y_sub_position,x		;$B88D6B   |
 	STA kong_swap_position_temp_3		;$B88D6D   |
-	LDA $0A,x				;$B88D70   |
+	LDA sprite.y_position,x			;$B88D70   |
 	STA kong_swap_position_temp_4		;$B88D72   |
 	LDA #!kong_state_24			;$B88D75   |
 	STA sprite.state,x			;$B88D78   |
-	STZ $20,x				;$B88D7A   |
-	STZ $26,x				;$B88D7C   |
-	STZ $30,x				;$B88D7E   |
-	STZ $42,x				;$B88D80   |
+	STZ sprite.x_speed,x			;$B88D7A   |
+	STZ sprite.max_x_speed,x		;$B88D7C   |
+	STZ sprite.interaction_flags,x		;$B88D7E   |
+	STZ sprite.general_purpose_42,x		;$B88D80   |
 	JSR set_player_normal_gravity		;$B88D82   |
 	JSR set_player_max_fall_speed		;$B88D85   |
 	LDX current_sprite			;$B88D88   |
 	LDY #$002A				;$B88D8A   |
 	LDA [current_sprite_constants],y	;$B88D8D   |
-	STA $24,x				;$B88D8F   |
-	LDA $12,x				;$B88D91   |
+	STA sprite.y_speed,x			;$B88D8F   |
+	LDA sprite.oam_property,x		;$B88D91   |
 	AND #$BFFF				;$B88D93   |
-	STA $12,x				;$B88D96   |
+	STA sprite.oam_property,x		;$B88D96   |
 	LDA #$0007				;$B88D98   |
 if !version == 0				;	   |
 	LDY #$0280				;$B88D9B   |
@@ -1696,7 +1696,7 @@ endif						;	   |
 	LDA #!kong_state_26			;$B88DAB   |
 	STA sprite.state,x			;$B88DAE   |
 	LDA #$0024				;$B88DB0   |
-	STA $42,x				;$B88DB3   |
+	STA sprite.general_purpose_42,x		;$B88DB3   |
 	LDA #$0080				;$B88DB5   |
 	STA $30,x				;$B88DB8   |
 	JSR work_on_active_kong			;$B88DBA   |
@@ -2193,11 +2193,11 @@ transition_kong_dependant_song:
 	JSL transition_song			;$B8917D   |
 	RTS					;$B89181  /
 
-play_kong_dependant_sound_global:
-	JSR play_kong_dependant_sound		;$B89182  \
+queue_kong_dependant_sound_global:
+	JSR queue_kong_dependant_sound		;$B89182  \
 	RTL					;$B89185  /
 
-play_kong_dependant_sound:
+queue_kong_dependant_sound:
 	LDA active_kong_number			;$B89186  \ Get current kong number
 	BEQ .diddy				;$B89189   | If 0 we're diddy
 	TYA					;$B8918B   | Else transfer loaded sound effect to A
@@ -2228,11 +2228,11 @@ CODE_B891A0:
 	STA kong_swap_position_temp_3		;$B891B8   |
 	LDA $0A,x				;$B891BB   |
 	STA kong_swap_position_temp_4		;$B891BD   |
-	LDA kong_swap_underwater_x_speed				;$B891C0   |
+	LDA kong_swap_underwater_x_speed	;$B891C0   |
 	EOR #$FFFF				;$B891C3   |
 	INC A					;$B891C6   |
 	STA $20,x				;$B891C7   |
-	LDA kong_swap_underwater_y_speed				;$B891C9   |
+	LDA kong_swap_underwater_y_speed	;$B891C9   |
 	EOR #$FFFF				;$B891CC   |
 	INC A					;$B891CF   |
 	STA $24,x				;$B891D0   |
@@ -2241,17 +2241,17 @@ CODE_B891A0:
 	LDA #$0043				;$B891D7   |
 	JSL set_anim_handle_dixie		;$B891DA   |
 	JSR work_on_inactive_kong		;$B891DE   |
-	LDA kong_swap_underwater_x_speed				;$B891E1   |
+	LDA kong_swap_underwater_x_speed	;$B891E1   |
 	STA $20,x				;$B891E4   |
-	LDA kong_swap_underwater_y_speed				;$B891E6   |
+	LDA kong_swap_underwater_y_speed	;$B891E6   |
 	STA $24,x				;$B891E9   |
 	LDA #!kong_state_78			;$B891EB   |
 	STA sprite.state,x			;$B891EE   |
 	LDA #$0043				;$B891F0   |
 	JSL set_anim_handle_dixie		;$B891F3   |
-	LDX #$0505				;$B891F7   |
-	LDY #$0505				;$B891FA   |
-	JSR play_kong_dependant_sound		;$B891FD   |
+	%ldx_sound(5,swap_kongs)		;$B891F7   |
+	%ldy_sound(5,swap_kongs)		;$B891FA   |
+	JSR queue_kong_dependant_sound		;$B891FD   |
 	RTS					;$B89200  /
 
 CODE_B89201:
@@ -2263,14 +2263,14 @@ CODE_B89201:
 	ASL A					;$B8920D   |
 	ASL A					;$B8920E   |
 	ASL A					;$B8920F   |
-	STA kong_swap_underwater_x_speed				;$B89210   |
+	STA kong_swap_underwater_x_speed	;$B89210   |
 	LDA $0A,x				;$B89213   |
 	SEC					;$B89215   |
 	SBC $000A,y				;$B89216   |
 	ASL A					;$B89219   |
 	ASL A					;$B8921A   |
 	ASL A					;$B8921B   |
-	STA kong_swap_underwater_y_speed				;$B8921C   |
+	STA kong_swap_underwater_y_speed	;$B8921C   |
 	RTS					;$B8921F  /
 
 player_interaction_02:
@@ -2394,9 +2394,9 @@ else						;	   |
 endif						;	   |
 	JSR enable_bullet_time			;$B89308   |
 	JSL CODE_BB8C19				;$B8930B   |
-	LDX #$0505				;$B8930F   |
-	LDY #$0505				;$B89312   |
-	JSR play_kong_dependant_sound		;$B89315   |
+	%ldx_sound(5,swap_kongs)		;$B8930F   |
+	%ldy_sound(5,swap_kongs)		;$B89312   |
+	JSR queue_kong_dependant_sound		;$B89315   |
 	RTS					;$B89318  /
 
 player_interaction_13:
@@ -2475,9 +2475,9 @@ player_interaction_17:
 
 CODE_B893B0:
 	JSR CODE_B8939C				;$B893B0  \
-	LDX #$0540				;$B893B3   |
-	LDY #$0540				;$B893B6   |
-	JSR play_kong_dependant_sound		;$B893B9   |
+	%ldx_sound(5,team_up_mount_animal)	;$B893B3   |
+	%ldy_sound(5,team_up_mount_animal)	;$B893B6   |
+	JSR queue_kong_dependant_sound		;$B893B9   |
 	STZ camera_0AEE				;$B893BC   |
 	STZ camera_0AF2				;$B893BF   |
 	LDX current_interacting_sprite		;$B893C2   |
@@ -2610,9 +2610,9 @@ player_interaction_18:
 	RTS					;$B894C6  /
 
 CODE_B894C7:
-	LDX #$0502				;$B894C7  \
-	LDY #$0502				;$B894CA   |
-	JSR play_kong_dependant_sound		;$B894CD   |
+	%ldx_sound(5,knock)			;$B894C7  \
+	%ldy_sound(5,knock)			;$B894CA   |
+	JSR queue_kong_dependant_sound		;$B894CD   |
 	JSR work_on_active_kong			;$B894D0   |
 	LDA sprite.state,x			;$B894D3   |
 	STA last_animal_dismount_state		;$B894D5   |
@@ -4378,7 +4378,7 @@ CODE_B8A27A:
 	JSR start_damaged_invincibility		;$B8A2D0   |
 	JSR disable_bullet_time			;$B8A2D3   |
 	LDX active_kong_sprite			;$B8A2D6   |
-	LDA kong_swap_underwater_x_speed				;$B8A2D9   |
+	LDA kong_swap_underwater_x_speed	;$B8A2D9   |
 	STA $20,x				;$B8A2DC   |
 	LDA #$F600				;$B8A2DE   |
 	STA $24,x				;$B8A2E1   |
@@ -11243,7 +11243,7 @@ CODE_B8D2CB:					;	   |
 CODE_B8D2D1:					;	   |
 	RTS					;$B8D2D1  /
 
-;Slip velocities
+;Slip speeds
 DATA_B8D2D2:
 	dw $0000, $0000, $0000
 	dw $0000, $0000, $0000

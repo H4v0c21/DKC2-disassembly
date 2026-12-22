@@ -610,10 +610,10 @@ endif
 	dw krool_gun_donkey_punched,			$0000	;0255	$F979F4	krool_gun_donkey_punched
 	dw lost_world_rock_step,			$0000	;0256	$F98FAB	lost_world_rock_step
 	dw krool_lost_soaked,				$0000	;0257	$F97627	krool_lost_soaked
-	dw krool_lost_gun_soaked,		$0000	;0258	$F9767A	krool_lost_gun_soaked
+	dw krool_lost_gun_soaked,			$0000	;0258	$F9767A	krool_lost_gun_soaked
 	dw krool_fish,					$0000	;0259	$F976BE	krool_fish
 	dw krool_lost_final_hit,			$0000	;025A	$F97550	krool_lost_final_hit
-	dw krool_lost_gun_final_hit,		$0000	;025B	$F97597	krool_lost_gun_final_hit
+	dw krool_lost_gun_final_hit,			$0000	;025B	$F97597	krool_lost_gun_final_hit
 	dw krool_map_fall,				$0000	;025C	$F975CC	krool_map_fall
 	dw krow_head_yell,				$0000	;025D	$F986A1	krow_head_yell
 	dw krool_idle,					$0000	;025E	$F97A2A	krool_idle
@@ -1159,94 +1159,94 @@ diddy_celebrate:
 	db $04 : dw !diddy_celebrate_frame7
 	db $14 : dw !diddy_celebrate_frame8
 	db !animation_command_81 : dw spawn_diddy_boombox
-	db !animation_command_89, $10 : dw !diddy_celebrate_frame9, $29E8
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame10, $29EC
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame11, $29F0
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame12, $29F4
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame13, $29F8
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame14, $29FC
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame15, $2A00
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame16, $2A04
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame17, $2A08
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame16, $2A04
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame15, $2A00
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame14, $29FC
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame13, $29F8
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame12, $29F4
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame11, $29F0
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame10, $29EC
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame9, $29E8
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame10, $29EC
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame11, $29F0
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame12, $29F4
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame13, $29F8
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame14, $29FC
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame15, $2A00
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame16, $2A04
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame17, $2A08
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame18, $2A0C
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame19, $2A10
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame20, $2A14
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame19, $2A10
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame18, $2A0C
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame19, $2A10
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame20, $2A14
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame21, $2A18
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame20, $2A14
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame19, $2A10
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame20, $2A14
-	db !animation_command_89, $14 : dw !diddy_celebrate_frame21, $2A18
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame20, $2A14
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame19, $2A10
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame18, $2A0C
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame17, $2A08
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame16, $2A04
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame15, $2A00
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame14, $29FC
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame15, $2A00
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame16, $2A04
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame17, $2A08
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame18, $2A0C
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame19, $2A10
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame20, $2A14
-	db !animation_command_89, $14 : dw !diddy_celebrate_frame21, $2A18
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame20, $2A14
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame19, $2A10
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame18, $2A0C
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame17, $2A08
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame16, $2A04
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame15, $2A00
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame14, $29FC
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame13, $29F8
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame12, $29F4
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame11, $29F0
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame10, $29EC
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame9, $29E8
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame10, $29EC
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame11, $29F0
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame12, $29F4
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame13, $29F8
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame14, $29FC
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame15, $2A00
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame16, $2A04
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame17, $2A08
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame16, $2A04
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame15, $2A00
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame14, $29FC
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame13, $29F8
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame12, $29F4
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame11, $29F0
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame10, $29EC
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame9, $29E8
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame10, $29EC
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame11, $29F0
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame12, $29F4
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame13, $29F8
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame12, $29F4
-	db !animation_command_89, $03 : dw !diddy_celebrate_frame11, $29F0
-	db !animation_command_89, $04 : dw !diddy_celebrate_frame10, $29EC
+	db !animation_command_89, $10 : dw !diddy_celebrate_frame9, !diddy_boombox_celebrate_frame1
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame10, !diddy_boombox_celebrate_frame2
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame11, !diddy_boombox_celebrate_frame3
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame12, !diddy_boombox_celebrate_frame4
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame13, !diddy_boombox_celebrate_frame5
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame14, !diddy_boombox_celebrate_frame6
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame15, !diddy_boombox_celebrate_frame7
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame16, !diddy_boombox_celebrate_frame8
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame17, !diddy_boombox_celebrate_frame9
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame16, !diddy_boombox_celebrate_frame8
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame15, !diddy_boombox_celebrate_frame7
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame14, !diddy_boombox_celebrate_frame6
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame13, !diddy_boombox_celebrate_frame5
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame12, !diddy_boombox_celebrate_frame4
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame11, !diddy_boombox_celebrate_frame3
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame10, !diddy_boombox_celebrate_frame2
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame9, !diddy_boombox_celebrate_frame1
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame10, !diddy_boombox_celebrate_frame2
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame11, !diddy_boombox_celebrate_frame3
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame12, !diddy_boombox_celebrate_frame4
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame13, !diddy_boombox_celebrate_frame5
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame14, !diddy_boombox_celebrate_frame6
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame15, !diddy_boombox_celebrate_frame7
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame16, !diddy_boombox_celebrate_frame8
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame17, !diddy_boombox_celebrate_frame9
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame18, !diddy_boombox_celebrate_frame10
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame19, !diddy_boombox_celebrate_frame11
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame20, !diddy_boombox_celebrate_frame12
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame19, !diddy_boombox_celebrate_frame11
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame18, !diddy_boombox_celebrate_frame10
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame19, !diddy_boombox_celebrate_frame11
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame20, !diddy_boombox_celebrate_frame12
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame21, !diddy_boombox_celebrate_frame13
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame20, !diddy_boombox_celebrate_frame12
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame19, !diddy_boombox_celebrate_frame11
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame20, !diddy_boombox_celebrate_frame12
+	db !animation_command_89, $14 : dw !diddy_celebrate_frame21, !diddy_boombox_celebrate_frame13
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame20, !diddy_boombox_celebrate_frame12
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame19, !diddy_boombox_celebrate_frame11
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame18, !diddy_boombox_celebrate_frame10
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame17, !diddy_boombox_celebrate_frame9
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame16, !diddy_boombox_celebrate_frame8
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame15, !diddy_boombox_celebrate_frame7
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame14, !diddy_boombox_celebrate_frame6
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame15, !diddy_boombox_celebrate_frame7
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame16, !diddy_boombox_celebrate_frame8
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame17, !diddy_boombox_celebrate_frame9
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame18, !diddy_boombox_celebrate_frame10
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame19, !diddy_boombox_celebrate_frame11
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame20, !diddy_boombox_celebrate_frame12
+	db !animation_command_89, $14 : dw !diddy_celebrate_frame21, !diddy_boombox_celebrate_frame13
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame20, !diddy_boombox_celebrate_frame12
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame19, !diddy_boombox_celebrate_frame11
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame18, !diddy_boombox_celebrate_frame10
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame17, !diddy_boombox_celebrate_frame9
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame16, !diddy_boombox_celebrate_frame8
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame15, !diddy_boombox_celebrate_frame7
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame14, !diddy_boombox_celebrate_frame6
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame13, !diddy_boombox_celebrate_frame5
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame12, !diddy_boombox_celebrate_frame4
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame11, !diddy_boombox_celebrate_frame3
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame10, !diddy_boombox_celebrate_frame2
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame9, !diddy_boombox_celebrate_frame1
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame10, !diddy_boombox_celebrate_frame2
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame11, !diddy_boombox_celebrate_frame3
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame12, !diddy_boombox_celebrate_frame4
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame13, !diddy_boombox_celebrate_frame5
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame14, !diddy_boombox_celebrate_frame6
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame15, !diddy_boombox_celebrate_frame7
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame16, !diddy_boombox_celebrate_frame8
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame17, !diddy_boombox_celebrate_frame9
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame16, !diddy_boombox_celebrate_frame8
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame15, !diddy_boombox_celebrate_frame7
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame14, !diddy_boombox_celebrate_frame6
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame13, !diddy_boombox_celebrate_frame5
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame12, !diddy_boombox_celebrate_frame4
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame11, !diddy_boombox_celebrate_frame3
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame10, !diddy_boombox_celebrate_frame2
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame9, !diddy_boombox_celebrate_frame1
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame10, !diddy_boombox_celebrate_frame2
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame11, !diddy_boombox_celebrate_frame3
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame12, !diddy_boombox_celebrate_frame4
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame13, !diddy_boombox_celebrate_frame5
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame12, !diddy_boombox_celebrate_frame4
+	db !animation_command_89, $03 : dw !diddy_celebrate_frame11, !diddy_boombox_celebrate_frame3
+	db !animation_command_89, $04 : dw !diddy_celebrate_frame10, !diddy_boombox_celebrate_frame2
 	db !animation_command_81 : dw CODE_B9D85D
-	db !animation_command_89, $14 : dw !diddy_celebrate_frame9, $29E8
+	db !animation_command_89, $14 : dw !diddy_celebrate_frame9, !diddy_boombox_celebrate_frame1
 	db !animation_command_83 : dw CODE_B9D4EF
 	db !animation_command_81 : dw CODE_B9DC94
 	db $18 : dw !diddy_celebrate_frame8
@@ -6331,11 +6331,11 @@ DATA_F9562D:
 spiny_walk:
 	db $04 : dw !spiny_walk_frame1
 	db !animation_command_84 : dw turn_spiny_if_needed
-	db !animation_command_93, $4E, $05
+	db !animation_command_93 : dw sound(5, !sound_spiny_walk)
 	db $04 : dw !spiny_walk_frame2
 	db $04 : dw !spiny_walk_frame3
 	db $04 : dw !spiny_walk_frame4
-	db !animation_command_93, $4E, $05
+	db !animation_command_93 : dw sound(5, !sound_spiny_walk)
 	db $04 : dw !spiny_walk_frame5
 	db $04 : dw !spiny_walk_frame6
 	db $04 : dw !spiny_walk_frame7
@@ -7720,7 +7720,7 @@ DATA_F96360:
 krockhead_green_rise_from_barrel:
 	db $01 : dw $0000
 	db !animation_command_83 : dw CODE_B9EB96
-	db !animation_command_93, $6D, $05
+	db !animation_command_93 : dw sound(5, !sound_krockhead_rise_sink)
 	db $04 : dw !krockhead_frame1
 	db $04 : dw !krockhead_frame2
 	db $04 : dw !krockhead_frame3
@@ -7739,7 +7739,7 @@ krockhead_sink:
 	db !animation_command_91, sprite.unknown_5C : dw DATA_F96360
 	db $01 : dw !krockhead_frame8
 	db !animation_command_83 : dw CODE_B9EB9D
-	db !animation_command_93, $6D, $05
+	db !animation_command_93 : dw sound(5, !sound_krockhead_rise_sink)
 	db $04 : dw !krockhead_frame7
 	db $04 : dw !krockhead_frame6
 	db $04 : dw !krockhead_frame5
@@ -7752,7 +7752,7 @@ krockhead_sink:
 
 ;$F963C4
 krockhead_rise:
-	db !animation_command_93, $6D, $05
+	db !animation_command_93 : dw sound(5, !sound_krockhead_rise_sink)
 	db $04 : dw !krockhead_frame1
 	db $04 : dw !krockhead_frame2
 	db $04 : dw !krockhead_frame3
@@ -7764,7 +7764,7 @@ krockhead_rise:
 	db !animation_command_81 : dw CODE_B9EB6C
 	db $01 : dw !krockhead_frame8
 	db !animation_command_83 : dw CODE_B9EB88
-	db !animation_command_93, $6D, $05
+	db !animation_command_93 : dw sound(5, !sound_krockhead_rise_sink)
 	db $04 : dw !krockhead_frame7
 	db $04 : dw !krockhead_frame6
 	db $04 : dw !krockhead_frame5

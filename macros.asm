@@ -53,6 +53,14 @@ macro lda_sound(channel, sound)
 	LDA.w #<channel><<8|!sound_<sound>
 endmacro
 
+macro ldx_sound(channel, sound)
+	LDX.w #<channel><<8|!sound_<sound>
+endmacro
+
+macro ldy_sound(channel, sound)
+	LDY.w #<channel><<8|!sound_<sound>
+endmacro
+
 macro sequence_data_header(base_address, start, end)
 	dw <base_address>
 	dw (((<end>-<start>)+((<end>-<start>)&$0001))>>1)

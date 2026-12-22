@@ -4303,33 +4303,33 @@ CODE_B9EA4E:
 	RTS					;$B9EA58  /
 
 DATA_F9EA59:
-	db $06 : dw $2514
-	db $06 : dw $2518
-	db $06 : dw $251C
-	db $06 : dw $2520
-	db $03 : dw $251C
-	db $03 : dw $2518
+	db $06 : dw !cat_o_9_tails_idle_frame13
+	db $06 : dw !cat_o_9_tails_idle_frame14
+	db $06 : dw !cat_o_9_tails_idle_frame15
+	db $06 : dw !cat_o_9_tails_idle_frame16
+	db $03 : dw !cat_o_9_tails_idle_frame15
+	db $03 : dw !cat_o_9_tails_idle_frame14
 	db !animation_command_92, $50
 
 DATA_F9EA6D:
-	db $06 : dw $2514
-	db $06 : dw $2524
-	db $06 : dw $2528
-	db $08 : dw $252C
-	db $08 : dw $2530
-	db $08 : dw $2534
+	db $06 : dw !cat_o_9_tails_idle_frame13
+	db $06 : dw !cat_o_9_tails_idle_frame17
+	db $06 : dw !cat_o_9_tails_idle_frame18
+	db $08 : dw !cat_o_9_tails_idle_frame19
+	db $08 : dw !cat_o_9_tails_idle_frame20
+	db $08 : dw !cat_o_9_tails_idle_frame21
 	db !animation_command_92, $50
 
 DATA_F9EA81:
-	db !animation_command_8E, $26, $05
-	db $03 : dw $24C4
-	db $03 : dw $24C8
-	db $03 : dw $24CC
-	db $03 : dw $24D0
-	db $03 : dw $24D4
-	db $03 : dw $24D8
-	db $03 : dw $24DC
-	db $03 : dw $24E0
+	db !animation_command_8E : dw sound(5, !sound_dixie_bubble)
+	db $03 : dw !cat_o_9_tails_spin_frame1
+	db $03 : dw !cat_o_9_tails_spin_frame2
+	db $03 : dw !cat_o_9_tails_spin_frame3
+	db $03 : dw !cat_o_9_tails_spin_frame4
+	db $03 : dw !cat_o_9_tails_spin_frame5
+	db $03 : dw !cat_o_9_tails_spin_frame6
+	db $03 : dw !cat_o_9_tails_spin_frame7
+	db $03 : dw !cat_o_9_tails_spin_frame8
 	db !animation_command_92, $50
 
 CODE_B9EA9E:
@@ -4931,9 +4931,9 @@ play_dk_barrel_sound_if_one_kong:
 	RTS					;$B9EE53  /
 
 .one_kong:
-	LDX.w #sound(5, !sound_kong_dk_barrel)	;$B9EE54  \
-	LDY.w #sound(5, !sound_kong_dk_barrel)	;$B9EE57   |
-	JSL play_kong_dependant_sound_global	;$B9EE5A   |
+	LDX.w #sound(5,!sound_kong_dk_barrel)	;$B9EE54  \
+	LDY.w #sound(5,!sound_kong_dk_barrel)	;$B9EE57   |
+	JSL queue_kong_dependant_sound_global	;$B9EE5A   |
 	RTS					;$B9EE5E  /
 
 CODE_B9EE5F:

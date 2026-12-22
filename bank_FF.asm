@@ -12478,7 +12478,7 @@ DATA_FF968E:
 	dw sprite.general_purpose_4A, $2070
 	dw sprite.general_purpose_4C, $08CA
 	dw sprite.general_purpose_42, $0001
-	dw sprite.general_purpose_4E, $072D
+	dw sprite.general_purpose_4E, sound(7, !sound_banana_coin)
 	dw sprite.unknown_5C, $0078
 	dw !initcommand_success
 
@@ -12503,7 +12503,7 @@ DATA_FF96D4:
 	dw sprite.general_purpose_4A, $2870
 	dw sprite.general_purpose_4C, $08CC
 	dw sprite.general_purpose_42, $0001
-	dw sprite.general_purpose_4E, $0736
+	dw sprite.general_purpose_4E, sound(7, !sound_kremkoin)
 	dw sprite.unknown_5C, $0078
 	dw !initcommand_success
 
@@ -12519,7 +12519,7 @@ DATA_FF970A:
 	dw sprite.general_purpose_4A, $2870
 	dw sprite.general_purpose_4C, $08CE
 	dw sprite.general_purpose_42, $0001
-	dw sprite.general_purpose_4E, $0736
+	dw sprite.general_purpose_4E, sound(7, !sound_kremkoin)
 	dw sprite.unknown_5C, $0078
 	dw !initcommand_success
 
@@ -12535,7 +12535,7 @@ DATA_FF9740:
 	dw sprite.general_purpose_4A, $2870
 	dw sprite.general_purpose_4C, $08CC
 	dw sprite.general_purpose_42, $004B
-	dw sprite.general_purpose_4E, $0736
+	dw sprite.general_purpose_4E, sound(7, !sound_kremkoin)
 	dw sprite.unknown_5C, $0078
 	dw !initcommand_success
 
@@ -12550,7 +12550,7 @@ DATA_FF9776:
 	dw sprite.general_purpose_4A, $2C74
 	dw sprite.general_purpose_4C, $08CE
 	dw sprite.general_purpose_42, $0001
-	dw sprite.general_purpose_4E, $0756
+	dw sprite.general_purpose_4E, sound(7, !sound_hero_coin)
 	dw sprite.unknown_5C, $0078
 	dw !initcommand_success
 
